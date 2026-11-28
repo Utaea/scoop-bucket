@@ -1,0 +1,56 @@
+{
+    "version": "8.2.6.0",
+    "description": "滴答清单 (Dida365) — 轻便的待办事项、日程管理与番茄钟应用（国内版）",
+    "homepage": "https://www.dida365.com",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://dida365.com/about/tos"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://cdn.dida365.cn/download/win64/dida_win_setup_release_x64_8260.exe",
+            "hash": "46516694fafcc2d90739dd0cbc199ba626e54c11571b04c1c255dc30f343280e"
+        },
+        "32bit": {
+            "url": "https://cdn.dida365.cn/download/win/dida_win_setup_release_x86_8260.exe",
+            "hash": "22c6db92d34c7a340628fb832e9015b47199851ffcf87ded037803b35a753984"
+        },
+        "arm64": {
+            "url": "https://cdn.dida365.cn/download/win_arm64/dida_win_setup_release_ARM64_8260.exe",
+            "hash": "e803052c3ad879d3dcdeb3d413c856fa1977bd13a1f4141786a640ebd4b7c4f6"
+        }
+    },
+    "innosetup": true,
+    "shortcuts": [
+        [
+            "TickTick.exe",
+            "滴答清单"
+        ]
+    ],
+    "checkver": {
+        "script": [
+            "$req = [System.Net.HttpWebRequest]::Create('https://dida365.com/static/getApp/download?type=win64')",
+            "$req.AllowAutoRedirect = $false",
+            "$req.UserAgent = 'Mozilla/5.0'",
+            "$res = $req.GetResponse()",
+            "$loc = $res.Headers['Location']",
+            "$res.Close()",
+            "$loc"
+        ],
+        "regex": "dida_win_setup_release_x64_(\\d)(\\d)(\\d)(\\d+)\\.exe",
+        "replace": "${1}.${2}.${3}.${4}"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://cdn.dida365.cn/download/win64/dida_win_setup_release_x64_$cleanVersion.exe"
+            },
+            "32bit": {
+                "url": "https://cdn.dida365.cn/download/win/dida_win_setup_release_x86_$cleanVersion.exe"
+            },
+            "arm64": {
+                "url": "https://cdn.dida365.cn/download/win_arm64/dida_win_setup_release_ARM64_$cleanVersion.exe"
+            }
+        }
+    }
+}
