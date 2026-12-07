@@ -1,0 +1,29 @@
+{
+    "version": "0.8.2",
+    "description": "闪电说 (Shandianshuo) — 端侧优先的 AI 语音输入法与沟通助理",
+    "homepage": "https://shandianshuo.cn",
+    "license": "Proprietary",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/shandianshuo/shandianshuo-releases/releases/download/v0.8.2/shandianshuo_0.8.2_x64-setup.exe#/dl.7z",
+            "hash": "e9f47a66f4ce63af135509bda52be045954109568847cd6df436785a9a59a5c7"
+        }
+    },
+    "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninstall*\" -Force -Recurse -ErrorAction SilentlyContinue",
+    "shortcuts": [
+        [
+            "shandianshuo.exe",
+            "闪电说"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/shandianshuo/shandianshuo-releases"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/shandianshuo/shandianshuo-releases/releases/download/v$version/shandianshuo_$version_x64-setup.exe#/dl.7z"
+            }
+        }
+    }
+}

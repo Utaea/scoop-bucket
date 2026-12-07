@@ -1,0 +1,37 @@
+{
+    "version": "1.6.1710",
+    "description": "Wispr Flow — Voice-to-text AI that turns speech into clear, polished writing in every app",
+    "homepage": "https://wisprflow.ai",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://wisprflow.ai/terms-of-service"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://dl.wisprflow.com/wispr-flow/win32/x64/WisprFlow-1.6.1710-full.nupkg#/dl.7z",
+            "hash": "sha1:cdd9927782a6f1f84b0994cdc3420860ebdbb58e"
+        }
+    },
+    "extract_dir": "lib\\net45",
+    "shortcuts": [
+        [
+            "Wispr Flow.exe",
+            "Wispr Flow"
+        ]
+    ],
+    "checkver": {
+        "url": "https://dl.wisprflow.com/wispr-flow/win32/x64/RELEASES",
+        "regex": "WisprFlow-([\\d.]+)-full\\.nupkg"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://dl.wisprflow.com/wispr-flow/win32/x64/WisprFlow-$version-full.nupkg#/dl.7z",
+                "hash": {
+                    "url": "$baseurl/RELEASES",
+                    "regex": "$sha1\\s+$basename"
+                }
+            }
+        }
+    }
+}
