@@ -20,6 +20,7 @@ scoop install utaea/dida365
 scoop install utaea/ticktick
 scoop install utaea/shandianshuo
 scoop install utaea/wispr-flow
+scoop install utaea/todoist
 ```
 
 ## Included Apps
@@ -30,3 +31,4 @@ scoop install utaea/wispr-flow
 | `ticktick` | TickTick Windows Client | 64bit, 32bit, arm64 |
 | `shandianshuo` | 闪电说 (Shandianshuo) AI Voice Input | 64bit |
 | `wispr-flow` | Wispr Flow AI Voice-to-Text | 64bit |
+| `todoist` | Todoist Windows Client | 64bit, arm64 |

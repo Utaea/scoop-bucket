@@ -1,0 +1,51 @@
+{
+    "version": "9.37.0",
+    "description": "Todoist — The world's #1 task manager and to-do list app",
+    "homepage": "https://todoist.com",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://doist.com/terms-of-service"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://electron-dl.todoist.net/windows/Todoist-win32-9.37.0-x64-latest.exe#/dl.7z",
+            "hash": "sha512:b171b7c8b152d75af870df051682666f4d68f3948f4f01541e640773b6397643f70add7822bcf4aff0b2daeefc747fe1bfd6455eb196b6a65449d8e1eb033398"
+        },
+        "arm64": {
+            "url": "https://electron-dl.todoist.net/windows/Todoist-win32-9.37.0-arm64-latest.exe#/dl.7z",
+            "hash": "sha512:d769ca82c3607ee38b1db848f99bcd6637cf8d1e4166fe147c7a0f35e92afb265cb69ab876ac5c29b2647608920532ddbbf554bbee2c1d1c6deec2597c5abdca"
+        }
+    },
+    "pre_install": [
+        "Expand-7zipArchive (Get-ChildItem \"$dir\\`$PLUGINSDIR\\app-*.7z\" | Select-Object -First 1 -ExpandProperty FullName) \"$dir\"",
+        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Force -Recurse -ErrorAction SilentlyContinue"
+    ],
+    "shortcuts": [
+        [
+            "Todoist.exe",
+            "Todoist"
+        ]
+    ],
+    "checkver": {
+        "url": "https://electron-dl.todoist.net/windows/latest.yml",
+        "regex": "version:\\s*([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://electron-dl.todoist.net/windows/Todoist-win32-$version-x64-latest.exe#/dl.7z",
+                "hash": {
+                    "url": "$baseurl/latest.yml",
+                    "regex": "$basename\\s+sha512:\\s+$base64"
+                }
+            },
+            "arm64": {
+                "url": "https://electron-dl.todoist.net/windows/Todoist-win32-$version-arm64-latest.exe#/dl.7z",
+                "hash": {
+                    "url": "$baseurl/latest.yml",
+                    "regex": "$basename\\s+sha512:\\s+$base64"
+                }
+            }
+        }
+    }
+}
