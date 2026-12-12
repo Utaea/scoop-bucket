@@ -1,5 +1,5 @@
 {
-    "version": "8.2.7.0",
+    "version": "8.2.7.1",
     "description": "TickTick — To-do list, calendar, and Pomodoro productivity app (International version)",
     "homepage": "https://www.ticktick.com",
     "license": {
@@ -8,16 +8,16 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://download.ticktick.app/download/win64/tick_win_setup_release_x64_8270.exe",
-            "hash": "2dd3fe0080b645bfed4f4862ed687e611b994fae096e632e78eacd68e8399df4"
+            "url": "https://download.ticktick.app/download/win64/tick_win_setup_release_x64_8271.exe",
+            "hash": "6be42582d1707f4cb5bb72aab2c63b25ae4b1dddec42a7b9999a42ad6ac6116f"
         },
         "32bit": {
-            "url": "https://download.ticktick.app/download/win/tick_win_setup_release_x86_8270.exe",
-            "hash": "afcb1579b085dca72021691a671656a03cae9761bbbd44057d85cad09290e90a"
+            "url": "https://download.ticktick.app/download/win/tick_win_setup_release_x86_8271.exe",
+            "hash": "0a2d7159235df85bc254450c706c303cb18a5d48952ec09bd4851ab1042f8198"
         },
         "arm64": {
-            "url": "https://download.ticktick.app/download/win_arm64/tick_win_setup_release_ARM64_8270.exe",
-            "hash": "c4b81198a8283285d5341812c3a467a8bb6c8e12fc917cb2379ff6fa4ef714ab"
+            "url": "https://download.ticktick.app/download/win_arm64/tick_win_setup_release_ARM64_8271.exe",
+            "hash": "520354e50fe7b7dc5a4106db5e7cda155efb91cd224e987c16e6c28f04e81138"
         }
     },
     "innosetup": true,
